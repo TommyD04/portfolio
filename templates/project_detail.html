@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}{{ project.title }} &mdash; Ship Log{% endblock %}
+
+{% block content %}
+<article class="project-detail">
+    <header class="project-header">
+        <h1>{{ project.title }}</h1>
+
+        <div class="project-meta">
+            <time datetime="{{ project.date }}">{{ project.date }}</time>
+            <span class="status-badge status-badge--{{ project.status }}">{{ project.status }}</span>
+        </div>
+
+        {% if project.tags %}
+        <div class="tag-list">
+            {% for tag in project.tags %}
+            <span class="tag-pill">{{ tag }}</span>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if project.tools %}
+        <div class="project-tools">
+            Built with: {{ project.tools | join(', ') }}
+        </div>
+        {% endif %}
+
+        {% if project.summary %}
+        <p class="project-summary">{{ project.summary }}</p>
+        {% endif %}
+
+        {% if project.demo_url or project.repo_url %}
+        <div class="project-links">
+            {% if project.demo_url %}
+            <a href="{{ project.demo_url }}" class="btn btn--primary" target="_blank" rel="noopener">Live Demo</a>
+            {% endif %}
+            {% if project.repo_url %}
+            <a href="{{ project.repo_url }}" class="btn btn--outline" target="_blank" rel="noopener">GitHub</a>
+            {% endif %}
+        </div>
+        {% endif %}
+    </header>
+
+    <div class="content">
+        {{ project.body }}
+    </div>
+
+    <nav class="back-link">
+        <a href="/projects/">&larr; All Projects</a>
+    </nav>
+</article>
+{% endblock %}
